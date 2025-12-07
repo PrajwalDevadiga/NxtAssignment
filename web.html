@@ -1,0 +1,39 @@
+<form id="nxtwave-form">
+    <label>
+      Name:
+      <input type="text" name="name" required />
+    </label>
+    <br><br>
+  
+    <label>
+      Email:
+      <input type="email" name="email" required />
+    </label>
+    <br><br>
+  
+    <button type="submit">Submit</button>
+  </form>
+  
+  <script>
+  const WEBHOOK_URL = "YOUR_MAKE_WEBHOOK_URL";   // <-- Put Make webhook here
+  
+  document.getElementById("nxtwave-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+  
+    const formData = new FormData(event.target);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email")
+    };
+  
+    // send form data to Make webhook
+    await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+  
+    alert("Form submitted! Check your email.");
+  });
+  </script>
+  
